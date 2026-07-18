@@ -1,0 +1,314 @@
+{
+  "info": {
+    "name": "User Payout Management System",
+    "description": "Complete API collection for the User Payout Management System.\n\nWorkflow:\n1. Create Brand\n2. Create User\n3. Create Sale\n4. Run Advance Payout\n5. Reconcile Sale\n6. Create Withdrawal\n7. Update Withdrawal Status",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:5000"},
+    {"key": "user_id", "value": ""},
+    {"key": "brand_id", "value": ""},
+    {"key": "sale_id", "value": ""},
+    {"key": "payout_id", "value": ""},
+    {"key": "withdrawal_id", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set('user_id', data.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/users",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Alice Smith\", \"email\": \"alice@example.com\"}"
+            }
+          }
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users/{{user_id}}"
+          }
+        },
+        {
+          "name": "Get User Balance",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users/{{user_id}}/balance"
+          }
+        },
+        {
+          "name": "Get User Ledger",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users/{{user_id}}/ledger"
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users?page=1&page_size=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brands",
+      "item": [
+        {
+          "name": "Create Brand",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set('brand_id', data.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/brands",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"TechCorp\", \"description\": \"Technology products\"}"
+            }
+          }
+        },
+        {
+          "name": "List Brands",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/brands"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        {
+          "name": "Create Sale (₹30)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = pm.response.json();",
+                  "pm.collectionVariables.set('sale_id', data.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/sales",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": \"{{user_id}}\", \"brand_id\": \"{{brand_id}}\", \"earning\": 30.00, \"reference_id\": \"ORD-001\", \"notes\": \"Summer sale\"}"
+            }
+          }
+        },
+        {
+          "name": "Create Sale (₹50)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/sales",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": \"{{user_id}}\", \"brand_id\": \"{{brand_id}}\", \"earning\": 50.00, \"reference_id\": \"ORD-002\"}"
+            }
+          }
+        },
+        {
+          "name": "List Sales",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/sales?status=pending"
+          }
+        },
+        {
+          "name": "Get Sale",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/sales/{{sale_id}}"
+          }
+        },
+        {
+          "name": "Reconcile Sale - Approve",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/sales/{{sale_id}}/status",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"approved\", \"notes\": \"Verified and approved\", \"actor_id\": \"admin-001\"}"
+            }
+          }
+        },
+        {
+          "name": "Reconcile Sale - Reject",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/sales/{{sale_id}}/status",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"rejected\", \"notes\": \"Fraudulent sale\", \"actor_id\": \"admin-001\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payouts",
+      "item": [
+        {
+          "name": "Run Advance Payout Batch",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/payouts/advance"
+          }
+        },
+        {
+          "name": "List Payouts",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/payouts"
+          }
+        },
+        {
+          "name": "Update Payout Status - Failed",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/payouts/{{payout_id}}/status",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"failed\", \"failure_reason\": \"Bank transfer timeout\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdrawals",
+      "item": [
+        {
+          "name": "Create Withdrawal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var data = pm.response.json();",
+                  "if(data.success) pm.collectionVariables.set('withdrawal_id', data.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/withdrawals",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": \"{{user_id}}\", \"amount\": 10.00}"
+            }
+          }
+        },
+        {
+          "name": "List Withdrawals",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/withdrawals"
+          }
+        },
+        {
+          "name": "Update Withdrawal - Success",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/withdrawals/{{withdrawal_id}}/status",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"success\", \"bank_reference\": \"BNK-TXN-12345\"}"
+            }
+          }
+        },
+        {
+          "name": "Update Withdrawal - Failed",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/withdrawals/{{withdrawal_id}}/status",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"failed\", \"failure_reason\": \"Bank rejected transfer\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "name": "List All Audit Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/audit"
+          }
+        },
+        {
+          "name": "Audit Logs by Entity Type",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/audit?entity_type=payout"
+          }
+        },
+        {
+          "name": "Audit Log for Sale",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/audit/sale/{{sale_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}

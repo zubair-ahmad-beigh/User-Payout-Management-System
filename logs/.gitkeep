@@ -1,0 +1,3 @@
+# Logs directory
+# Application logs are written here in production.
+# In development, logs go to stdout.

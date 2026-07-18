@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    container_name: payout_api
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - SECRET_KEY=docker-dev-secret-key
+      - DATABASE_URL=sqlite:////app/data/payout_system.db
+      - LOG_LEVEL=INFO
+      - ADVANCE_PAYOUT_PERCENT=10
+      - WITHDRAWAL_COOLDOWN_HOURS=24
+    volumes:
+      - payout_data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  payout_data:
+    driver: local

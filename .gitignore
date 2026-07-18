@@ -1,0 +1,69 @@
+# ── Confidential / Secrets ─────────────────────────────────────────────────
+.env
+*.env
+.env.*
+!.env.example
+secrets.py
+secret_key.txt
+
+# ── Database files ──────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# ── Python cache ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ────────────────────────────────────────────────────
+venv/
+env/
+.venv/
+ENV/
+.env/
+
+# ── Build / Distribution ────────────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+wheels/
+
+# ── Testing / Coverage ──────────────────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+nosetests.xml
+test-results/
+
+# ── Logs ────────────────────────────────────────────────────────────────────
+logs/*.log
+*.log
+
+# ── IDE / Editor files ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Flask specific ──────────────────────────────────────────────────────────
+flask_session/
+
+# ── Migration versions (keep structure, not auto-generated) ─────────────────
+# migrations/versions/
+
+# ── Task tracker (local only) ───────────────────────────────────────────────
+task.md
